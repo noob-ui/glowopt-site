@@ -1,7 +1,7 @@
-/**
+﻿/**
  * Yayin (release) bilgisinin TEK kaynagi.
  *
- * Sitede gosterilen sürüm, dosya adi, indirme baglantisi, SHA-256 ve yayin
+ * Sitede gosterilen sÃ¼rÃ¼m, dosya adi, indirme baglantisi, SHA-256 ve yayin
  * tarihi SADECE burada tutulur. Sayfa bilesenleri bu degerleri okur; hicbir
  * yerde elle tekrar yazilmaz.
  *
@@ -10,7 +10,7 @@
  * --------------------------------------------------------------------------
  * version
  *   frontend/package.json -> "version"
- *   (su an 0.1.0). Masaustu paketinin sürümü degistiginde burasi da elle
+ *   (su an 0.1.0). Masaustu paketinin sÃ¼rÃ¼mÃ¼ degistiginde burasi da elle
  *   guncellenmelidir; apps/web bilincli olarak frontend/package.json'a
  *   bagimli degildir (bagimsiz, tek basina build alinabilen bir uygulamadir).
  *
@@ -20,7 +20,7 @@
  *   Bu dosyada desen buildInstallerFileName() ile uygulanir; elle yazilmaz.
  *
  * downloadUrl
- *   BILINMIYOR. PLAN.md "Faz 3 — Dagitim": installer public bir GitHub
+ *   BILINMIYOR. PLAN.md "Faz 3 â€” Dagitim": installer public bir GitHub
  *   Releases sayfasindan sunulacak. Release yayinlandiktan sonra asset'in
  *   dogrudan indirme baglantisi buraya yazilir, orn:
  *     https://github.com/<org>/<public-release-repo>/releases/download/v0.1.0/Glowopt-Setup-0.1.0.exe
@@ -41,7 +41,7 @@
  *
  * codeSigned
  *   frontend/package.json -> build.win.signAndEditExecutable === false
- *   ve PLAN.md "PRODUCTION READY — engeller" madde 7: kod imzalama YOK.
+ *   ve PLAN.md "PRODUCTION READY â€” engeller" madde 7: kod imzalama YOK.
  *   Gercek bir imzalama sertifikasi hatta baglandiginda true yapilir ve
  *   sitedeki SmartScreen uyarisi otomatik olarak kaybolur.
  */
@@ -59,7 +59,7 @@ function buildInstallerFileName(v: string, ext: string): string {
 }
 
 export interface ReleaseInfo {
-  /** Masaustu paketinin sürümü (frontend/package.json). */
+  /** Masaustu paketinin sÃ¼rÃ¼mÃ¼ (frontend/package.json). */
   version: string;
   /** artifactName deseninden uretilen installer dosya adi. */
   installerFileName: string;
@@ -89,7 +89,7 @@ export const release: ReleaseInfo = {
   // kendi hesapladigi digest de ayni.
   downloadUrl:
     "https://github.com/noob-ui/glowopt-releases/releases/download/v0.1.0/Glowopt-Setup-0.1.0.exe",
-  sha256: "320f5cf66526f49e9131c901642318668d866e46299347513e26d9cf7531adf3",
+  sha256: "11e47547d1e80cab048ac454c193e7478ad93028bb9a1e7f5cd88a8e7fa81ad2",
   releaseDate: "2026-08-14",
   fileSize: "164,7 MB",
   published: true,
