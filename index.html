@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>Glowopt — yerel çalışan masaüstü AI workflow komut istemcisi</title>
+    <meta
+      name="description"
+      content="Glowopt, FMCWO motoruyla çalışan bir masaüstü AI workflow komut istemcisidir. Yerel öncelikli: varsayılan olarak bulut yok, canlı yürütme kapalı, veri makineden çıkmıyor. Windows x64 için indirin."
+    />
+    <link rel="canonical" href="https://glowopt.com/" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Glowopt" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:url" content="https://glowopt.com/" />
+    <meta property="og:title" content="Glowopt — yerel çalışan masaüstü AI workflow komut istemcisi" />
+    <meta
+      property="og:description"
+      content="FMCWO motoruyla çalışan masaüstü AI workflow komut istemcisi. Yerel öncelikli: varsayılan olarak bulut yok, canlı yürütme kapalı."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Glowopt — yerel çalışan masaüstü AI workflow komut istemcisi" />
+    <meta
+      name="twitter:description"
+      content="FMCWO motoruyla çalışan masaüstü AI workflow komut istemcisi. Yerel öncelikli: varsayılan olarak bulut yok, canlı yürütme kapalı."
+    />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Tema, ilk boyamadan önce ayarlanır (flash önlemek için). Harici script yok. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("glowopt-theme");
+          if (stored === "dark" || stored === "light") {
+            document.documentElement.setAttribute("data-theme", stored);
+          }
+        } catch (e) {
+          /* localStorage kapalı olabilir; sistem teması kullanılır. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
