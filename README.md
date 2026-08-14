@@ -68,17 +68,21 @@ npm run preview
 
 Pages projesi oluştururken:
 
+Pages, **`noob-ui/glowopt-site`** deposuna bağlanır (bu monorepo'ya değil).
+
 | Ayar | Değer |
 | --- | --- |
+| Repo | `noob-ui/glowopt-site` |
 | Framework preset | `Vite` (ya da `None`) |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Root directory | `apps/web` |
+| Root directory | **boş bırak** (deponun kökü) |
 | Node version | 20 veya üstü (`NODE_VERSION` ortam değişkeni) |
 | Install command | `npm ci` (varsayılan `npm install` da çalışır) |
 
-`Root directory` alanının `apps/web` olması önemlidir; depo kökünde
-`package.json` yoktur.
+DİKKAT: `Root directory` alanına `apps/web` YAZMAYIN. O yol bu monorepo
+içindeki konumdur; ayna deposunda site zaten kökte durur ve `package.json`
+kökte bulunur. `apps/web` yazılırsa build "dizin yok" diye başarısız olur.
 
 Site tek sayfadır ve client-side router kullanmaz (gezinme aynı sayfa
 içindeki `#` bağlantılarıyla yapılır), bu yüzden SPA fallback / `_redirects`
