@@ -284,12 +284,17 @@ function NotIncluded() {
 
         <ul className="tick-list no">
           <li>
-            <strong>Depoda hiçbir LLM istemcisi yok.</strong>{" "}
+            <strong>Sağlayıcı SDK'sı yok; yerel model çağrısı var.</strong>{" "}
             <code>fmcwo/</code> altında <code>openai</code>,{" "}
             <code>anthropic</code>, <code>httpx</code>, <code>requests</code>,{" "}
             <code>aiohttp</code>, <code>ollama</code>, <code>litellm</code> veya{" "}
-            <code>boto3</code> importu bulunmaz. Motor kendi başına bir modele
-            soru sormaz.
+            <code>boto3</code> importu bulunmaz — bulut sağlayıcılarına giden bir
+            yol yoktur. Ancak motor <em>hiç</em> model çağırmaz demek yanlış
+            olur: <code>GuardedLocalModelRuntimeAdapter</code> standart
+            kütüphanedeki <code>urllib</code> ile yerelde çalışan bir modele
+            (Ollama) HTTP isteği yapabilir. Bu yol dört ayrı operatör bayrağının
+            arkasındadır, varsayılan olarak kapalıdır ve endpoint'in loopback
+            adreste olması zorunludur.
           </li>
           <li>
             <strong>Endpoint'lerde kimlik doğrulama/yetkilendirme yok.</strong>{" "}
@@ -300,9 +305,10 @@ function NotIncluded() {
             değil. Bu yüzden motoru dış ağa açmayın.
           </li>
           <li>
-            <strong>Paket kod imzalı değil.</strong>{" "}
-            <code>signAndEditExecutable: false</code> — Windows SmartScreen
-            uyarısı çıkar. Ayrıntı için{" "}
+            <strong>Paket kod imzalı değil.</strong> Sebebi bir Authenticode
+            sertifikasının bulunmamasıdır; sertifika edinilene kadar Windows
+            SmartScreen "bilinmeyen yayımcı" uyarısı çıkarır. Uygulama ikonu ve
+            sürüm bilgisi ise exe'ye gömülüdür. Ayrıntı için{" "}
             <a href="#indir">indirme bölümündeki nota</a> bakın.
           </li>
           <li>
@@ -536,8 +542,8 @@ function Faq() {
 
         <FaqItem question="Kurulumda &quot;bilinmeyen yayıncı&quot; uyarısı alıyorum, güvenli mi?">
           <p>
-            Bu uyarı beklenen bir uyarıdır: paket şu anda kod imzalı değildir
-            (<code>signAndEditExecutable: false</code>). Windows, imzasız her
+            Bu uyarı beklenen bir uyarıdır: paket şu anda kod imzalı değildir,
+            çünkü henüz bir Authenticode sertifikası yoktur. Windows, imzasız her
             kuruluma bu uyarıyı gösterir — dosyada bir sorun tespit ettiği için
             değil, yayıncıyı doğrulayamadığı için. Doğru davranış, indirdiğiniz
             dosyanın SHA-256 özetini bu sayfadaki değerle karşılaştırmaktır.
