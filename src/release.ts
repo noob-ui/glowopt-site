@@ -89,7 +89,7 @@ export const release: ReleaseInfo = {
   // kendi hesapladigi digest de ayni.
   downloadUrl:
     "https://github.com/noob-ui/glowopt-releases/releases/download/v0.1.0/Glowopt-Setup-0.1.0.exe",
-  sha256: "c0a65b44c697f26aa490566665bdc184f940458a2a48f3ff4f84caacc13ed894",
+  sha256: "320f5cf66526f49e9131c901642318668d866e46299347513e26d9cf7531adf3",
   releaseDate: "2026-08-14",
   fileSize: "164,7 MB",
   published: true,
