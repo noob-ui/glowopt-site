@@ -84,11 +84,15 @@ export interface ReleaseInfo {
 export const release: ReleaseInfo = {
   version,
   installerFileName: buildInstallerFileName(version, "exe"),
-  downloadUrl: PLACEHOLDER,
-  sha256: PLACEHOLDER,
-  releaseDate: PLACEHOLDER,
-  fileSize: PLACEHOLDER,
-  published: false,
+  // v0.1.0 yayini: 2026-08-14. Asset anonim indirilebilir (giris gerekmez),
+  // indirilip hash'i diskteki dosyayla karsilastirilarak dogrulandi; GitHub'in
+  // kendi hesapladigi digest de ayni.
+  downloadUrl:
+    "https://github.com/noob-ui/glowopt-releases/releases/download/v0.1.0/Glowopt-Setup-0.1.0.exe",
+  sha256: "c0a65b44c697f26aa490566665bdc184f940458a2a48f3ff4f84caacc13ed894",
+  releaseDate: "2026-08-14",
+  fileSize: "164,7 MB",
+  published: true,
   codeSigned: false,
   platform: "Windows x64",
   installerType: "NSIS",
